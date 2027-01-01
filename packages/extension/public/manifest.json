@@ -1,0 +1,119 @@
+{
+  "manifest_version": 3,
+  "name": "ShieldVN — Social Security & Privacy Suite",
+  "short_name": "ShieldVN",
+  "version": "1.0.0",
+  "description": "Chống lừa đảo, quét QR an toàn, chặn tải file độc hại, ẩn Đã xem/Đang nhập & bộ công cụ quản lý Facebook, Zalo Web, Instagram.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "ShieldVN",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "dashboard.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "webNavigation",
+    "contextMenus",
+    "notifications",
+    "downloads",
+    "sidePanel"
+  ],
+  "optional_permissions": [
+    "management",
+    "bookmarks",
+    "cookies"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_trackers",
+        "enabled": true,
+        "path": "rules/trackers.json"
+      },
+      {
+        "id": "ruleset_url_clean",
+        "enabled": true,
+        "path": "rules/url-clean.json"
+      },
+      {
+        "id": "ruleset_privacy_headers",
+        "enabled": true,
+        "path": "rules/privacy-headers.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://*.messenger.com/*",
+        "*://chat.zalo.me/*",
+        "*://*.instagram.com/*"
+      ],
+      "js": ["content-bootstrap.js"],
+      "world": "ISOLATED",
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://*.messenger.com/*",
+        "*://chat.zalo.me/*",
+        "*://*.instagram.com/*"
+      ],
+      "js": ["content-main.js"],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content-isolated.js"],
+      "world": "ISOLATED",
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["warning.html", "icons/*"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "commands": {
+    "toggle-boss-key": {
+      "suggested_key": { "default": "Alt+X" },
+      "description": "Bật/tắt chế độ làm mờ màn hình Boss Key trên FB/Zalo/IG"
+    },
+    "lock-social-tab": {
+      "suggested_key": { "default": "Alt+L" },
+      "description": "Khóa nhanh tab mạng xã hội bằng mã PIN"
+    }
+  }
+}

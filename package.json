@@ -1,0 +1,17 @@
+{
+  "name": "shieldvn",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ShieldVN — Social Security & Privacy Suite for Facebook, Zalo Web, Instagram & Web",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "pnpm --filter @shieldvn/shared build && pnpm --filter @shieldvn/backend build && pnpm --filter @shieldvn/extension build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "dev:backend": "pnpm --filter @shieldvn/backend dev",
+    "dev:ext": "pnpm --filter @shieldvn/extension build"
+  }
+}
